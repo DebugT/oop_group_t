@@ -4,8 +4,6 @@
  */
 package nutrition;
 
-import nutrition.NutritionGUI;
-
 /**
  *
  * @author Andrei Grigorita
@@ -14,12 +12,15 @@ import nutrition.NutritionGUI;
 public class NutritionLogGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(NutritionLogGUI.class.getName());
-
+    Nutrition nutrition = new Nutrition();
+    
     /**
      * Creates new form NutritionLogGUI
      */
     public NutritionLogGUI() {
         initComponents();
+        validationLbl.setText("");
+        showEntries();
     }
 
     /**
@@ -39,9 +40,8 @@ public class NutritionLogGUI extends javax.swing.JFrame {
         logsCB = new javax.swing.JComboBox<>();
         detailLbl = new javax.swing.JLabel();
         validationLbl = new javax.swing.JLabel();
-        seachLbl = new javax.swing.JLabel();
-        seachTF = new javax.swing.JTextField();
-        searchBtn = new javax.swing.JButton();
+        displayBtn = new javax.swing.JButton();
+        deleteBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(400, 600));
@@ -65,18 +65,19 @@ public class NutritionLogGUI extends javax.swing.JFrame {
         backBtn.setPreferredSize(new java.awt.Dimension(180, 40));
         backBtn.addActionListener(this::backBtnActionPerformed);
 
-        logsCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        logsCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Food", "Fluid" }));
         logsCB.addActionListener(this::logsCBActionPerformed);
 
         detailLbl.setText("Details:");
 
         validationLbl.setText("message:");
 
-        seachLbl.setText("Search:");
+        displayBtn.setText("Display Details");
+        displayBtn.addActionListener(this::displayBtnActionPerformed);
 
-        seachTF.addActionListener(this::seachTFActionPerformed);
-
-        searchBtn.setText("Search");
+        deleteBtn.setBackground(new java.awt.Color(204, 0, 51));
+        deleteBtn.setText("Delete");
+        deleteBtn.addActionListener(this::deleteBtnActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -84,12 +85,12 @@ public class NutritionLogGUI extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap(115, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(seachLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(seachTF))
-                    .addComponent(displayLogTA, javax.swing.GroupLayout.DEFAULT_SIZE, 350, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(backBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 350, Short.MAX_VALUE)
+                        .addComponent(displayBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(displayLogTA, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(validationLbl)
                     .addComponent(detailLbl)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -97,9 +98,7 @@ public class NutritionLogGUI extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(MainLabel)
-                            .addComponent(logsCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(backBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(searchBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(logsCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(115, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -111,21 +110,19 @@ public class NutritionLogGUI extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(logsLbl)
                     .addComponent(logsCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(seachLbl)
-                    .addComponent(seachTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3)
+                .addGap(30, 30, 30)
                 .addComponent(detailLbl)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(displayLogTA, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(validationLbl)
-                .addGap(31, 31, 31)
-                .addComponent(searchBtn)
+                .addGap(44, 44, 44)
+                .addComponent(deleteBtn)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(displayBtn)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(backBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(189, Short.MAX_VALUE))
+                .addContainerGap(149, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -157,12 +154,44 @@ public class NutritionLogGUI extends javax.swing.JFrame {
 
     private void logsCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logsCBActionPerformed
         // TODO add your handling code here:
+        // showEntries(); // canb display the result without pressing the display btn
     }//GEN-LAST:event_logsCBActionPerformed
 
-    private void seachTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_seachTFActionPerformed
+    private void displayBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_seachTFActionPerformed
+        
+        showEntries();   
+    }//GEN-LAST:event_displayBtnActionPerformed
 
+    private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+        // TODO add your handling code here:
+        String input = javax.swing.JOptionPane.showInputDialog(this, "Enter the entry number to delete:");
+        if (input == null) {
+            return;
+        }
+        try {
+            int num = Integer.parseInt(input);
+            if (num < 1 || num > nutrition.getNutritionAList().size()) {
+                validationLbl.setText("No entry #" + num);
+                return;
+            }
+            nutrition.deleteEntry(num - 1);
+            validationLbl.setText("Deleted entry #" + num);
+            showEntries();
+        } catch (NumberFormatException e) {
+            validationLbl.setText("Please enter a valid number.");
+        }
+    }//GEN-LAST:event_deleteBtnActionPerformed
+    
+    private void showEntries() {
+        String choice = (String) logsCB.getSelectedItem();
+        if (choice.equals("All")) {
+            displayLogTA.setText(nutrition.displayAll());
+        } else {
+            displayLogTA.setText(nutrition.displayByType(choice));
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -191,14 +220,13 @@ public class NutritionLogGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel MainLabel;
     private javax.swing.JButton backBtn;
+    private javax.swing.JButton deleteBtn;
     private javax.swing.JLabel detailLbl;
+    private javax.swing.JButton displayBtn;
     private javax.swing.JTextArea displayLogTA;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JComboBox<String> logsCB;
     private javax.swing.JLabel logsLbl;
-    private javax.swing.JLabel seachLbl;
-    private javax.swing.JTextField seachTF;
-    private javax.swing.JButton searchBtn;
     private javax.swing.JLabel validationLbl;
     // End of variables declaration//GEN-END:variables
 }
