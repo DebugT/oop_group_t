@@ -18,6 +18,7 @@ import java.io.IOException;
 /**
  *
  * @author Tristan Odhiambo (github.com/DebugT)
+ * Student Number : 24236560
  */
 public class SleepMenuGUI extends javax.swing.JFrame {
     
@@ -654,6 +655,7 @@ public class SleepMenuGUI extends javax.swing.JFrame {
                 model.removeRow(modelRow);
                 
                 JOptionPane.showMessageDialog(this, "Log deleted successfuly");
+                break;
             }
         }
     }//GEN-LAST:event_deleteLogBtnActionPerformed

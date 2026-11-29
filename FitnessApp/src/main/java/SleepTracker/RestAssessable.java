@@ -7,6 +7,7 @@ package SleepTracker;
 /**
  *
  * @author Tristan Odhiambo (github.com/DebugT)
+ * Student Number : 24236560
  */
 public interface RestAssessable {
     
