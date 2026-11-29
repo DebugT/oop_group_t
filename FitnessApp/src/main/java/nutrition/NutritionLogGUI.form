@@ -59,13 +59,13 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" attributes="0">
                   <EmptySpace pref="115" max="32767" attributes="0"/>
-                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                      <Group type="102" attributes="0">
-                          <Component id="seachLbl" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Component id="seachTF" max="32767" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Component id="deleteBtn" alignment="0" min="-2" pref="350" max="-2" attributes="0"/>
+                      <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
+                          <Component id="backBtn" pref="350" max="32767" attributes="0"/>
+                          <Component id="displayBtn" max="32767" attributes="0"/>
                       </Group>
-                      <Component id="displayLogTA" alignment="0" pref="350" max="32767" attributes="0"/>
+                      <Component id="displayLogTA" alignment="0" min="-2" pref="350" max="-2" attributes="0"/>
                       <Component id="validationLbl" min="-2" max="-2" attributes="0"/>
                       <Component id="detailLbl" min="-2" max="-2" attributes="0"/>
                       <Group type="102" alignment="0" attributes="0">
@@ -76,8 +76,6 @@
                               <Component id="logsCB" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-                      <Component id="backBtn" max="32767" attributes="0"/>
-                      <Component id="searchBtn" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace pref="115" max="32767" attributes="0"/>
               </Group>
@@ -93,22 +91,19 @@
                       <Component id="logsLbl" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="logsCB" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="seachLbl" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="seachTF" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                   <Component id="detailLbl" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="displayLogTA" min="-2" pref="218" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="validationLbl" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
-                  <Component id="searchBtn" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
+                  <Component id="deleteBtn" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Component id="displayBtn" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="backBtn" min="-2" pref="32" max="-2" attributes="0"/>
-                  <EmptySpace pref="189" max="32767" attributes="0"/>
+                  <EmptySpace pref="149" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -159,11 +154,10 @@
         <Component class="javax.swing.JComboBox" name="logsCB">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="4">
-                <StringItem index="0" value="Item 1"/>
-                <StringItem index="1" value="Item 2"/>
-                <StringItem index="2" value="Item 3"/>
-                <StringItem index="3" value="Item 4"/>
+              <StringArray count="3">
+                <StringItem index="0" value="All"/>
+                <StringItem index="1" value="Food"/>
+                <StringItem index="2" value="Fluid"/>
               </StringArray>
             </Property>
           </Properties>
@@ -184,20 +178,24 @@
             <Property name="text" type="java.lang.String" value="message:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="seachLbl">
+        <Component class="javax.swing.JButton" name="displayBtn">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Search:"/>
+            <Property name="text" type="java.lang.String" value="Display Details"/>
           </Properties>
-        </Component>
-        <Component class="javax.swing.JTextField" name="seachTF">
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="seachTFActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="displayBtnActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="searchBtn">
+        <Component class="javax.swing.JButton" name="deleteBtn">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Search"/>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="33" green="0" red="cc" type="rgb"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="Delete"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="deleteBtnActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

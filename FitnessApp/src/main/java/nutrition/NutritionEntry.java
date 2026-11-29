@@ -4,19 +4,23 @@
  */
 package nutrition;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Andrei Grigorita
  * @author_github github.com/S1lverCr0w
  */
-public abstract class NutritionEntry {
-    protected String date;
+public abstract class NutritionEntry implements Serializable { // make this serializable
+    protected String date; // make these variables accessible by the subclass
     protected int calories;
 
-    public NutritionEntry(String date, int calories) {
+    public NutritionEntry(String date, int calories) { // constructor
         this.date = date;
         this.calories = calories;
     }
+    
+    public abstract String getEntryType(); // empty method as it will be overriden by the cild class
 
     public String getDate() {
         return date;
@@ -35,11 +39,11 @@ public abstract class NutritionEntry {
     }
     
     @Override
-    public String toString() {
+    public String toString() { // change the default toString method to fit out purpose
 	    return "KiloCalories: " + calories + ", Date:" + date;
     }
     
     public String getEntry() {
 	    return ""; // hold on, maybe i need to use toSring
-    }
+    } 
 }

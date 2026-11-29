@@ -60,6 +60,9 @@ public class FluidEntry extends NutritionEntry {
             );
         }
     
-	
+        @Override
+	public String getEntryType() {
+            return "Fluid";
+        }
     
 }

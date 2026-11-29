@@ -4,7 +4,7 @@
  */
 package nutrition;
 
-import nutrition.NutritionGUI;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -14,12 +14,14 @@ import nutrition.NutritionGUI;
 public class CaloriesGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CaloriesGUI.class.getName());
+    Nutrition nutrition = new Nutrition();
 
     /**
      * Creates new form CaloriesGUI
      */
     public CaloriesGUI() {
         initComponents();
+        validationLbl.setText("");
     }
 
     /**
@@ -40,9 +42,12 @@ public class CaloriesGUI extends javax.swing.JFrame {
         caloriesTF = new javax.swing.JTextField();
         saveBtn = new javax.swing.JButton();
         backBtn = new javax.swing.JButton();
+        validationLbl = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        proteinTF = new javax.swing.JTextField();
         dateLbl = new javax.swing.JLabel();
         dateTF = new javax.swing.JTextField();
-        validationLbl = new javax.swing.JLabel();
+        mealTypeCB = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(350, 500));
@@ -72,30 +77,39 @@ public class CaloriesGUI extends javax.swing.JFrame {
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
 
+        validationLbl.setText("message:");
+
+        jLabel1.setText("Protein:");
+
+        dateLbl.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         dateLbl.setText("Date:");
 
-        validationLbl.setText("message:");
+        mealTypeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Breakfast", "Lunch", "Dinner", "Snack" }));
+        mealTypeCB.addActionListener(this::mealTypeCBActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(60, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(caloriesLbl, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(validationLbl, javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(foodLbl, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(dateLbl, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(dateLbl, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(validationLbl, javax.swing.GroupLayout.Alignment.TRAILING))
                                 .addGap(12, 12, 12)
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(dateTF, javax.swing.GroupLayout.DEFAULT_SIZE, 178, Short.MAX_VALUE)
-                                    .addComponent(foodTF)
-                                    .addComponent(caloriesTF)))
+                                    .addComponent(foodTF, javax.swing.GroupLayout.DEFAULT_SIZE, 178, Short.MAX_VALUE)
+                                    .addComponent(caloriesTF)
+                                    .addComponent(proteinTF)
+                                    .addComponent(dateTF)
+                                    .addComponent(mealTypeCB, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                             .addComponent(mainLbl, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
@@ -119,11 +133,17 @@ public class CaloriesGUI extends javax.swing.JFrame {
                     .addComponent(caloriesLbl))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(proteinTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(dateTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(dateLbl))
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(mealTypeCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20)
                 .addComponent(validationLbl)
-                .addGap(79, 79, 79)
+                .addGap(18, 18, 18)
                 .addComponent(saveBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(backBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -135,16 +155,16 @@ public class CaloriesGUI extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(230, Short.MAX_VALUE)
+                .addContainerGap(203, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(260, Short.MAX_VALUE))
+                .addContainerGap(233, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(208, 208, 208))
+                .addGap(201, 201, 201))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -169,20 +189,33 @@ public class CaloriesGUI extends javax.swing.JFrame {
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
         // TODO add your handling code here:
         NutritionGUI nutritionGui = new NutritionGUI();
-        nutritionGui.setVisible(true);
+        nutritionGui.setVisible(true); // show the new window
         setVisible(false); // "hide" current window
     }//GEN-LAST:event_backBtnActionPerformed
 
     private void saveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBtnActionPerformed
         // TODO add your handling code here:
-	String foodName = "Cake";
-	int kiloCal = 1200;
-	String date = "25/12/2026";
-	
-	// call the child class that calls the super (abstract) class
-	// to save the data fromt the froma as a object in a text file.
-	// can be called foodIn.db
-	
+
+        try {
+            String food = foodTF.getText();
+            String date = dateTF.getText();
+            int calories = Integer.parseInt(caloriesTF.getText());
+            int protein = Integer.parseInt(proteinTF.getText());
+            String mealType = (String) mealTypeCB.getSelectedItem();
+
+            if (food.isEmpty() || date.isEmpty()) {
+                validationLbl.setText("Please fill in all fields.");
+                return;
+            }
+            nutrition.addEntry(new FoodEntry(food, mealType, protein, date, calories));
+            validationLbl.setText("Saved: " + food);
+            foodTF.setText("");
+            caloriesTF.setText("");
+            proteinTF.setText("");
+            dateTF.setText("");
+        } catch (NumberFormatException e) {
+            validationLbl.setText("Calories and protein must be numbers.");
+        }
     }//GEN-LAST:event_saveBtnActionPerformed
 
     private void caloriesTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_caloriesTFActionPerformed
@@ -192,6 +225,10 @@ public class CaloriesGUI extends javax.swing.JFrame {
     private void foodTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_foodTFActionPerformed
+
+    private void mealTypeCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mealTypeCBActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mealTypeCBActionPerformed
 
     /**
      * @param args the command line arguments
@@ -226,9 +263,12 @@ public class CaloriesGUI extends javax.swing.JFrame {
     private javax.swing.JTextField dateTF;
     private javax.swing.JLabel foodLbl;
     private javax.swing.JTextField foodTF;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel mainLbl;
+    private javax.swing.JComboBox<String> mealTypeCB;
+    private javax.swing.JTextField proteinTF;
     private javax.swing.JButton saveBtn;
     private javax.swing.JLabel validationLbl;
     // End of variables declaration//GEN-END:variables
