@@ -29,8 +29,10 @@ public class FitnessMenu extends JFrame {
     
     public FitnessMenu() { // our constructor
         
-        setSize(500, 500);
-        setLocation(100, 100);
+        setSize(800, 700);
+        
+        setResizable(false);
+        
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // clear graphic resource
         
         p = new JPanel();
@@ -58,12 +60,14 @@ public class FitnessMenu extends JFrame {
         
          // configure our cordinates
         
-        titleLabel.setBounds(175, 10, 200, 30);
+        titleLabel.setBounds(325, 30, 200, 30);
+
+        addButton.setBounds(250, 170, 300, 60);
+        historyButton.setBounds(250, 270, 300, 60);
+
+        returnButton.setBounds(250, 530, 300, 40);
         
-        addButton.setBounds(150, 120, 200, 60);
-        historyButton.setBounds(150, 220, 200, 60);
-        
-        returnButton.setBounds(150, 380, 200, 40);
+        //--------------------------------------
         
         p.add(titleLabel);
         p.add(addButton);

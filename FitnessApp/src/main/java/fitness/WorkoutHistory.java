@@ -31,8 +31,8 @@ public class WorkoutHistory extends JFrame {
     
     public WorkoutHistory() {
 
-    setSize(500, 500);
-    setLocation(10, 10);
+    setSize(800, 700);
+    setResizable(false);
 
     p = new JPanel();
     p.setLayout(null);
@@ -76,18 +76,17 @@ public class WorkoutHistory extends JFrame {
 
     // configure cordinats
     
-    
-    
-    searchLabel.setBounds(50, 70, 100, 30);
-    searchField.setBounds(150, 70, 250, 30);
 
-    titleLabel.setBounds(175, 10, 200, 30);
-    scrollPane.setBounds(50, 120, 400, 220);
-    
-    searchButton.setBounds(50, 360, 180, 40);
-    deleteButton.setBounds(270, 360, 180, 40);
-    
-    returnButton.setBounds(150, 410, 200, 40);
+    searchLabel.setBounds(100, 90, 100, 30);
+    searchField.setBounds(200, 90, 500, 30);
+
+    titleLabel.setBounds(325, 30, 200, 30);
+    scrollPane.setBounds(100, 140, 600, 340);
+
+    searchButton.setBounds(100, 510, 280, 40);
+    deleteButton.setBounds(420, 510, 280, 40);
+
+    returnButton.setBounds(250, 580, 300, 40);
 
     p.add(searchLabel);
     p.add(searchField);
