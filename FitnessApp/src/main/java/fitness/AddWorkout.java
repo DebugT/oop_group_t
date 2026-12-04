@@ -45,8 +45,8 @@ public class AddWorkout extends JFrame {
     
     public AddWorkout() {
         
-        setSize(500, 550);
-        setLocation(10, 10);
+        setSize(800, 700);
+        setResizable(false);
 
         p = new JPanel();
         p.setLayout(null);
@@ -105,29 +105,30 @@ public class AddWorkout extends JFrame {
         
         // configure our cordinates
         
-        workoutTypeLabel.setBounds(175, 10, 200, 30);
-        selectedTypeLabel.setBounds(50, 185, 400, 30);
+        workoutTypeLabel.setBounds(325, 30, 200, 30);
+        selectedTypeLabel.setBounds(200, 225, 400, 30);
 
-        runningButton.setBounds(50, 94, 180, 40);
-        gymButton.setBounds(250, 94, 180, 40);
-        cyclingButton.setBounds(50, 144, 180, 40);
-        swimmingButton.setBounds(250, 144, 180, 40);
-        
-        dateLabel.setBounds(50, 220, 120, 30);
-        dateField.setBounds(180, 220, 220, 30);
+        runningButton.setBounds(150, 100, 230, 50);
+        gymButton.setBounds(420, 100, 230, 50);
+        cyclingButton.setBounds(150, 165, 230, 50);
+        swimmingButton.setBounds(420, 165, 230, 50);
 
-        durationLabel.setBounds(50, 260, 120, 30);
-        durationField.setBounds(180, 260, 220, 30);
+        dateLabel.setBounds(200, 280, 150, 30);
+        dateField.setBounds(350, 280, 250, 30);
+
+        durationLabel.setBounds(200, 330, 150, 30);
+        durationField.setBounds(350, 330, 250, 30);
+
+        intensityLabel.setBounds(200, 380, 150, 30);
+        intensityBox.setBounds(350, 380, 250, 30);
+
+        distanceLabel.setBounds(200, 430, 150, 30);
+        distanceField.setBounds(350, 430, 250, 30);
+
+        saveButton.setBounds(250, 510, 300, 40);
+        returnButton.setBounds(250, 570, 300, 40);
         
-        intensityLabel.setBounds(50, 300, 120, 30);
-        intensityBox.setBounds(180, 300, 220, 30);
-        
-        distanceLabel.setBounds(50, 340, 120, 30);
-        distanceField.setBounds(180, 340, 220, 30);
-        
-        saveButton.setBounds(150, 390, 200, 40);
-        
-        returnButton.setBounds(150, 450, 200, 40);
+        //---------------------
         
         
         p.add(workoutTypeLabel);

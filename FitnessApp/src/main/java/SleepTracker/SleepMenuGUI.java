@@ -171,22 +171,24 @@ public class SleepMenuGUI extends javax.swing.JFrame {
                             .addComponent(interruptionsLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(sleepGoalLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(30, 30, 30)
-                        .addGroup(nightsleepPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(logIdTF, javax.swing.GroupLayout.DEFAULT_SIZE, 253, Short.MAX_VALUE)
-                            .addComponent(dateTF)
-                            .addComponent(durationTF)
+                        .addGroup(nightsleepPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(sleepQualityTF)
                             .addComponent(interruptionsTF)
-                            .addComponent(sleepGoalTF)))
+                            .addComponent(sleepGoalTF)
+                            .addComponent(logIdTF, javax.swing.GroupLayout.PREFERRED_SIZE, 573, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dateTF)
+                            .addComponent(durationTF)))
                     .addGroup(nightsleepPnlLayout.createSequentialGroup()
                         .addGroup(nightsleepPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(saveBtn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(notesLbl, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(18, 18, 18)
-                        .addGroup(nightsleepPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(314, Short.MAX_VALUE))
+                        .addGroup(nightsleepPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1)
+                            .addGroup(nightsleepPnlLayout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addGap(44, 44, 44))
         );
         nightsleepPnlLayout.setVerticalGroup(
             nightsleepPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -218,16 +220,12 @@ public class SleepMenuGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(nightsleepPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(notesLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGroup(nightsleepPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(nightsleepPnlLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(saveBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())
-                    .addGroup(nightsleepPnlLayout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 310, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                .addGroup(nightsleepPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(saveBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
         );
 
         jTabbedPane1.addTab("Night Sleep", nightsleepPnl);
@@ -279,36 +277,36 @@ public class SleepMenuGUI extends javax.swing.JFrame {
         napPnlLayout.setHorizontalGroup(
             napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(napPnlLayout.createSequentialGroup()
-                .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addContainerGap()
+                .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(napPnlLayout.createSequentialGroup()
-                        .addContainerGap()
+                        .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(napLogIdLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(napDateLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(napDurationLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(napTimeOfDayLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(napFeltRefreshedLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(30, 30, 30)
                         .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(napPnlLayout.createSequentialGroup()
-                                .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addComponent(napLogIdLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(napDateLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(napDurationLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(napTimeOfDayLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(napFeltRefreshedLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(30, 30, 30)
-                                .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addComponent(napLogIdTF, javax.swing.GroupLayout.DEFAULT_SIZE, 253, Short.MAX_VALUE)
-                                        .addComponent(napDateTF)
-                                        .addComponent(napDurationTF)
-                                        .addComponent(napTimeOfDayTF))
-                                    .addComponent(napFeltRefreshedCB, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(napPnlLayout.createSequentialGroup()
-                                .addComponent(napNotesLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(here, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(napFeltRefreshedCB, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(napTimeOfDayTF)
+                            .addComponent(napDurationTF)
+                            .addComponent(napDateTF)
+                            .addComponent(napLogIdTF)))
                     .addGroup(napPnlLayout.createSequentialGroup()
-                        .addGap(17, 17, 17)
-                        .addComponent(saveNapBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(homeBtn1)))
-                .addContainerGap(341, Short.MAX_VALUE))
+                        .addComponent(napNotesLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(here, javax.swing.GroupLayout.PREFERRED_SIZE, 601, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(40, 40, 40))
+            .addGroup(napPnlLayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(saveNapBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(homeBtn1)
+                .addGap(49, 49, 49))
         );
         napPnlLayout.setVerticalGroup(
             napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -336,8 +334,8 @@ public class SleepMenuGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(napNotesLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(here, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 246, Short.MAX_VALUE)
+                    .addComponent(here, javax.swing.GroupLayout.PREFERRED_SIZE, 319, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
                 .addGroup(napPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(saveNapBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(homeBtn1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -419,29 +417,31 @@ public class SleepMenuGUI extends javax.swing.JFrame {
         logsPnlLayout.setHorizontalGroup(
             logsPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(logsPnlLayout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(logsPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(logsScrollPane)
                     .addGroup(logsPnlLayout.createSequentialGroup()
+                        .addContainerGap()
                         .addGroup(logsPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(logsScrollPane)
                             .addGroup(logsPnlLayout.createSequentialGroup()
-                                .addComponent(searchLogIdLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(searchLogIdTF, javax.swing.GroupLayout.PREFERRED_SIZE, 435, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(logsPnlLayout.createSequentialGroup()
-                                .addComponent(searchBtn)
-                                .addGap(18, 18, 18)
-                                .addComponent(showAllBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 0, Short.MAX_VALUE))
+                                .addGroup(logsPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(logsPnlLayout.createSequentialGroup()
+                                        .addComponent(searchLogIdLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(searchLogIdTF, javax.swing.GroupLayout.PREFERRED_SIZE, 435, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(logsPnlLayout.createSequentialGroup()
+                                        .addComponent(searchBtn)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(showAllBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(0, 278, Short.MAX_VALUE))))
                     .addGroup(logsPnlLayout.createSequentialGroup()
                         .addComponent(viewDetailsBtn)
-                        .addGap(18, 18, 18)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(loadFileBtn)
                         .addGap(18, 18, 18)
                         .addComponent(saveFileBtn)
                         .addGap(18, 18, 18)
                         .addComponent(deleteLogBtn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 204, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(sleepTabs)))
                 .addContainerGap())
         );
@@ -457,15 +457,15 @@ public class SleepMenuGUI extends javax.swing.JFrame {
                     .addComponent(searchBtn)
                     .addComponent(showAllBtn))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(logsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 279, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(7, 7, 7)
+                .addComponent(logsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 435, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addGroup(logsPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(loadFileBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(deleteLogBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(sleepTabs, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(viewDetailsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(saveFileBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(185, Short.MAX_VALUE))
+                    .addComponent(loadFileBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(saveFileBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(deleteLogBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sleepTabs, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18))
         );
 
         jTabbedPane1.addTab("View Logs", logsPnl);
@@ -475,13 +475,13 @@ public class SleepMenuGUI extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(157, 157, 157)
-                .addComponent(titleLbl)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jTabbedPane1)
                 .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(titleLbl)
+                .addGap(310, 310, 310))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -495,80 +495,6 @@ public class SleepMenuGUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void logIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logIdTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_logIdTFActionPerformed
-
-    private void dateTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dateTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_dateTFActionPerformed
-
-    private void durationTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_durationTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_durationTFActionPerformed
-
-    private void sleepQualityTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sleepQualityTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_sleepQualityTFActionPerformed
-
-    private void interruptionsTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_interruptionsTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_interruptionsTFActionPerformed
-
-    private void sleepGoalTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sleepGoalTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_sleepGoalTFActionPerformed
-
-    private void saveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBtnActionPerformed
-        
-        //read what was entered into the text fields:
-        try{
-            
-            String logID = logIdTF.getText();
-            String date = dateTF.getText();
-            String notes = notesTA.getText();
-        
-            int durationMinutes = Integer.parseInt(durationTF.getText());
-            int qualityRating = Integer.parseInt(sleepQualityTF.getText());
-            int interruptions = Integer.parseInt(interruptionsTF.getText());
-            int goalMinutes = Integer.parseInt(sleepGoalTF.getText());
-            
-            //validation checks
-            if (logID.isEmpty() || date.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Please enter a log ID and date.");
-                return;
-            }
-
-            if (qualityRating < 1 || qualityRating > 5) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Sleep quality must be from 1 to 5.");
-                return;
-            }
-
-            if (durationMinutes <= 0 || goalMinutes <= 0 || interruptions < 0) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Duration and goal must be above zero. Interruptions can be zero or more.");
-                return;
-            }
-            
-            //preventing duplicate logs from being made
-            for (RestLog log : logs) {
-                if (log.getLogID().equals(logID)){
-                    JOptionPane.showMessageDialog(this, "This Log ID already exists. Please use a different ID");
-                    return;       
-                }
-            }
-            
-            // making a new object of NightlySleepLog, with the same constructor
-            NightSleepLog myNight = new NightSleepLog (qualityRating, interruptions, goalMinutes, logID, date, notes, durationMinutes);
-        
-            // append the night to the array list
-            logs.add(myNight);
-            JOptionPane.showMessageDialog(null, "Night added, total logs: " + logs.size());
-            
-        }catch (NumberFormatException e){
-            JOptionPane.showMessageDialog(null, "Please enter whole numbers for duration, sleep quality and interruptions");
-        }
-    }//GEN-LAST:event_saveBtnActionPerformed
 
     private void napLogIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_napLogIdTFActionPerformed
         // TODO add your handling code here:
@@ -663,13 +589,6 @@ public class SleepMenuGUI extends javax.swing.JFrame {
             }
         }
     }//GEN-LAST:event_deleteLogBtnActionPerformed
-
-    private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
-        // redirect user back to homepage
-        MainMenu myHome = new MainMenu();
-        myHome.setVisible(true);
-        setVisible(false);
-    }//GEN-LAST:event_homeBtnActionPerformed
 
     private void sleepTabsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sleepTabsActionPerformed
         // TODO add your handling code here:
@@ -835,6 +754,87 @@ public class SleepMenuGUI extends javax.swing.JFrame {
         }
         
     }//GEN-LAST:event_viewDetailsBtnActionPerformed
+
+    private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
+        // redirect user back to homepage
+        MainMenu myHome = new MainMenu();
+        myHome.setVisible(true);
+        setVisible(false);
+    }//GEN-LAST:event_homeBtnActionPerformed
+
+    private void saveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBtnActionPerformed
+
+        //read what was entered into the text fields:
+        try{
+
+            String logID = logIdTF.getText();
+            String date = dateTF.getText();
+            String notes = notesTA.getText();
+
+            int durationMinutes = Integer.parseInt(durationTF.getText());
+            int qualityRating = Integer.parseInt(sleepQualityTF.getText());
+            int interruptions = Integer.parseInt(interruptionsTF.getText());
+            int goalMinutes = Integer.parseInt(sleepGoalTF.getText());
+
+            //validation checks
+            if (logID.isEmpty() || date.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Please enter a log ID and date.");
+                return;
+            }
+
+            if (qualityRating < 1 || qualityRating > 5) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Sleep quality must be from 1 to 5.");
+                return;
+            }
+
+            if (durationMinutes <= 0 || goalMinutes <= 0 || interruptions < 0) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Duration and goal must be above zero. Interruptions can be zero or more.");
+                return;
+            }
+
+            //preventing duplicate logs from being made
+            for (RestLog log : logs) {
+                if (log.getLogID().equals(logID)){
+                    JOptionPane.showMessageDialog(this, "This Log ID already exists. Please use a different ID");
+                    return;
+                }
+            }
+
+            // making a new object of NightlySleepLog, with the same constructor
+            NightSleepLog myNight = new NightSleepLog (qualityRating, interruptions, goalMinutes, logID, date, notes, durationMinutes);
+
+            // append the night to the array list
+            logs.add(myNight);
+            JOptionPane.showMessageDialog(null, "Night added, total logs: " + logs.size());
+
+        }catch (NumberFormatException e){
+            JOptionPane.showMessageDialog(null, "Please enter whole numbers for duration, sleep quality and interruptions");
+        }
+    }//GEN-LAST:event_saveBtnActionPerformed
+
+    private void sleepGoalTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sleepGoalTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_sleepGoalTFActionPerformed
+
+    private void interruptionsTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_interruptionsTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_interruptionsTFActionPerformed
+
+    private void sleepQualityTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sleepQualityTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_sleepQualityTFActionPerformed
+
+    private void durationTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_durationTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_durationTFActionPerformed
+
+    private void dateTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dateTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dateTFActionPerformed
+
+    private void logIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logIdTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_logIdTFActionPerformed
 
     /**
      * @param args the command line arguments
