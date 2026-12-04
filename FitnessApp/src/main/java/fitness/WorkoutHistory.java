@@ -19,6 +19,7 @@ public class WorkoutHistory extends JFrame {
     private JPanel p;
     private JLabel titleLabel;
     private JTextArea workoutArea;
+    private JScrollPane scrollPane; // scrolling
     
     private JLabel searchLabel;
     private JTextField searchField;
@@ -60,6 +61,13 @@ public class WorkoutHistory extends JFrame {
     returnButton.setForeground(Color.BLACK);
     //---------------------------------------------------------
     workoutArea = new JTextArea();
+    
+    // Display the workouts
+    String result = FitnessMenu.manager.displayWorkouts();
+    workoutArea.setText(result);
+    
+    workoutArea.setEditable(false); // no editing workout area
+    scrollPane = new JScrollPane(workoutArea); // scrolling
     //---------------------------------------------------------
     titleLabel = new JLabel("Workout History");
     titleLabel.setFont(new Font("Arial", Font.BOLD, 20));
@@ -74,7 +82,7 @@ public class WorkoutHistory extends JFrame {
     searchField.setBounds(150, 70, 250, 30);
 
     titleLabel.setBounds(175, 10, 200, 30);
-    workoutArea.setBounds(50, 120, 400, 220);
+    scrollPane.setBounds(50, 120, 400, 220);
     
     searchButton.setBounds(50, 360, 180, 40);
     deleteButton.setBounds(270, 360, 180, 40);
@@ -85,7 +93,7 @@ public class WorkoutHistory extends JFrame {
     p.add(searchField);
     
     p.add(titleLabel);
-    p.add(workoutArea);
+    p.add(scrollPane);
     
     p.add(searchButton);
     p.add(deleteButton);
@@ -100,6 +108,18 @@ public class WorkoutHistory extends JFrame {
         }
 
      });
+        
+        deleteButton.addActionListener(new ActionListener() {
+          public void actionPerformed(ActionEvent event) {
+            deleteButtonActionPerformed(event);
+       }
+     });
+        
+        searchButton.addActionListener(new ActionListener() { // our search button
+          public void actionPerformed(ActionEvent event) {
+          searchButtonActionPerformed(event);
+    }
+  });
 
 }
     
@@ -111,5 +131,49 @@ public class WorkoutHistory extends JFrame {
           setVisible(false); // "close" our current window
 
     }
+        
+        private void searchButtonActionPerformed(ActionEvent event) {
+
+        int workoutId;
+
+        try {
+        workoutId = Integer.parseInt(searchField.getText()); // convert to int
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Enter a valid ID!");
+            return;
+    }
+
+         Workout workout = FitnessMenu.manager.searchWorkout(workoutId); // call the method from FitnessManager
+
+         if (workout != null) {
+           String result = workout.getWorkoutDetails();
+           workoutArea.setText(result);
+         } else {
+           JOptionPane.showMessageDialog(this, "Workout not found!");
+    }
+}
+        
+         private void deleteButtonActionPerformed(ActionEvent event) {
+
+         int workoutId;
+
+         try {
+           workoutId = Integer.parseInt(searchField.getText());
+         } catch (Exception e) {
+           JOptionPane.showMessageDialog(this, "Enter a valid ID!");
+           return;
+       }
+
+         boolean deleted = FitnessMenu.manager.deleteWorkout(workoutId); // call method from FitnessManager
+
+         if (deleted == true) {
+            String result = FitnessMenu.manager.displayWorkouts();
+            workoutArea.setText(result);
+            JOptionPane.showMessageDialog(this, "Workout deleted!");
+         } else {
+            JOptionPane.showMessageDialog(this, "Workout not found!");
+        }
+         
+}
     
 }
