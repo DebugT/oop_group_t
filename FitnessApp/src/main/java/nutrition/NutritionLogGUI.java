@@ -31,10 +31,10 @@ public class NutritionLogGUI extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         jPanel1 = new javax.swing.JPanel();
         MainLabel = new javax.swing.JLabel();
-        displayLogTA = new javax.swing.JTextArea();
         logsLbl = new javax.swing.JLabel();
         backBtn = new javax.swing.JButton();
         logsCB = new javax.swing.JComboBox<>();
@@ -42,128 +42,133 @@ public class NutritionLogGUI extends javax.swing.JFrame {
         validationLbl = new javax.swing.JLabel();
         displayBtn = new javax.swing.JButton();
         deleteBtn = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        displayLogTA = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 900));
         setMinimumSize(new java.awt.Dimension(800, 700));
         setPreferredSize(new java.awt.Dimension(800, 700));
+        setResizable(false);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
         jPanel1.setForeground(new java.awt.Color(255, 255, 255));
         jPanel1.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
+        jPanel1.setMaximumSize(new java.awt.Dimension(1000, 900));
+        jPanel1.setMinimumSize(new java.awt.Dimension(800, 700));
+        jPanel1.setPreferredSize(new java.awt.Dimension(800, 700));
+        jPanel1.setLayout(new java.awt.GridBagLayout());
 
         MainLabel.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         MainLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         MainLabel.setText("Nutrition Log");
-
-        displayLogTA.setColumns(20);
-        displayLogTA.setRows(5);
-        displayLogTA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 20, 0);
+        jPanel1.add(MainLabel, gridBagConstraints);
 
         logsLbl.setText("Logs:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 5, 5);
+        jPanel1.add(logsLbl, gridBagConstraints);
 
         backBtn.setText("Back");
-        backBtn.setMaximumSize(new java.awt.Dimension(350, 500));
-        backBtn.setMinimumSize(new java.awt.Dimension(350, 500));
-        backBtn.setPreferredSize(new java.awt.Dimension(180, 40));
+        backBtn.setMaximumSize(new java.awt.Dimension(128, 24));
+        backBtn.setMinimumSize(new java.awt.Dimension(128, 24));
+        backBtn.setPreferredSize(new java.awt.Dimension(128, 24));
         backBtn.addActionListener(this::backBtnActionPerformed);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridwidth = 2;
+        jPanel1.add(backBtn, gridBagConstraints);
 
         logsCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Food", "Fluid" }));
         logsCB.addActionListener(this::logsCBActionPerformed);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 5, 0);
+        jPanel1.add(logsCB, gridBagConstraints);
 
         detailLbl.setText("Details:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 5, 0);
+        jPanel1.add(detailLbl, gridBagConstraints);
 
         validationLbl.setText("message:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 0, 0, 0);
+        jPanel1.add(validationLbl, gridBagConstraints);
 
         displayBtn.setText("Display Details");
+        displayBtn.setMaximumSize(new java.awt.Dimension(128, 24));
+        displayBtn.setMinimumSize(new java.awt.Dimension(128, 24));
+        displayBtn.setPreferredSize(new java.awt.Dimension(128, 24));
         displayBtn.addActionListener(this::displayBtnActionPerformed);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 5, 0);
+        jPanel1.add(displayBtn, gridBagConstraints);
 
         deleteBtn.setBackground(new java.awt.Color(204, 0, 51));
+        deleteBtn.setForeground(new java.awt.Color(255, 255, 255));
         deleteBtn.setText("Delete");
+        deleteBtn.setMaximumSize(new java.awt.Dimension(128, 24));
+        deleteBtn.setMinimumSize(new java.awt.Dimension(128, 24));
+        deleteBtn.setPreferredSize(new java.awt.Dimension(128, 24));
         deleteBtn.addActionListener(this::deleteBtnActionPerformed);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.insets = new java.awt.Insets(20, 0, 5, 0);
+        jPanel1.add(deleteBtn, gridBagConstraints);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(115, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(backBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 350, Short.MAX_VALUE)
-                        .addComponent(displayBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(displayLogTA, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(validationLbl)
-                    .addComponent(detailLbl)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(logsLbl)
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(MainLabel)
-                            .addComponent(logsCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(115, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(MainLabel)
-                .addGap(29, 29, 29)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(logsLbl)
-                    .addComponent(logsCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addComponent(detailLbl)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(displayLogTA, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(validationLbl)
-                .addGap(44, 44, 44)
-                .addComponent(deleteBtn)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(displayBtn)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(backBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(149, Short.MAX_VALUE))
-        );
+        jScrollPane1.setMaximumSize(new java.awt.Dimension(450, 220));
+        jScrollPane1.setMinimumSize(new java.awt.Dimension(450, 220));
+        jScrollPane1.setPreferredSize(new java.awt.Dimension(450, 220));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
+        displayLogTA.setEditable(false);
+        displayLogTA.setColumns(20);
+        displayLogTA.setRows(5);
+        displayLogTA.setBorder(null);
+        jScrollPane1.setViewportView(displayLogTA);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridwidth = 2;
+        jPanel1.add(jScrollPane1, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        getContentPane().add(jPanel1, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        // TODO add your handling code here:
-        NutritionGUI nutritionGui = new NutritionGUI();
-        nutritionGui.setVisible(true);
-        setVisible(false); // "hide" current window
-    }//GEN-LAST:event_backBtnActionPerformed
 
     private void logsCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logsCBActionPerformed
         // TODO add your handling code here:
         // showEntries(); // canb display the result without pressing the display btn
     }//GEN-LAST:event_logsCBActionPerformed
-
-    private void displayBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayBtnActionPerformed
-        // TODO add your handling code here:
-        
-        showEntries();   
-    }//GEN-LAST:event_displayBtnActionPerformed
 
     private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
         // TODO add your handling code here:
@@ -184,6 +189,19 @@ public class NutritionLogGUI extends javax.swing.JFrame {
             validationLbl.setText("Please enter a valid number.");
         }
     }//GEN-LAST:event_deleteBtnActionPerformed
+
+    private void displayBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayBtnActionPerformed
+        // TODO add your handling code here:
+
+        showEntries();
+    }//GEN-LAST:event_displayBtnActionPerformed
+
+    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        // TODO add your handling code here:
+        NutritionGUI nutritionGui = new NutritionGUI();
+        nutritionGui.setVisible(true);
+        setVisible(false); // "hide" current window
+    }//GEN-LAST:event_backBtnActionPerformed
     
     private void showEntries() {
         String choice = (String) logsCB.getSelectedItem();
@@ -227,6 +245,7 @@ public class NutritionLogGUI extends javax.swing.JFrame {
     private javax.swing.JButton displayBtn;
     private javax.swing.JTextArea displayLogTA;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JComboBox<String> logsCB;
     private javax.swing.JLabel logsLbl;
     private javax.swing.JLabel validationLbl;
