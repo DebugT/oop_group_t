@@ -95,6 +95,9 @@ public class SleepMenuGUI extends javax.swing.JFrame {
         viewDetailsBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMaximumSize(new java.awt.Dimension(1000, 900));
+        setMinimumSize(new java.awt.Dimension(800, 700));
+        setPreferredSize(new java.awt.Dimension(800, 700));
 
         titleLbl.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         titleLbl.setText("Night Sleep Log");

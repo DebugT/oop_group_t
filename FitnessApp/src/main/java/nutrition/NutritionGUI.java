@@ -41,7 +41,9 @@ public class NutritionGUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(0, 0, 0));
-        setMinimumSize(new java.awt.Dimension(350, 500));
+        setMaximumSize(new java.awt.Dimension(1000, 900));
+        setMinimumSize(new java.awt.Dimension(800, 700));
+        setPreferredSize(new java.awt.Dimension(800, 700));
 
         jPanel1.setMinimumSize(new java.awt.Dimension(320, 320));
 
@@ -52,21 +54,32 @@ public class NutritionGUI extends javax.swing.JFrame {
         caloriesBtn.setBackground(new java.awt.Color(28, 71, 115));
         caloriesBtn.setForeground(new java.awt.Color(255, 255, 255));
         caloriesBtn.setText("Calories Tracker");
-        caloriesBtn.setPreferredSize(new java.awt.Dimension(180, 40));
+        caloriesBtn.setMaximumSize(new java.awt.Dimension(128, 24));
+        caloriesBtn.setMinimumSize(new java.awt.Dimension(128, 24));
+        caloriesBtn.setPreferredSize(new java.awt.Dimension(128, 24));
         caloriesBtn.addActionListener(this::caloriesBtnActionPerformed);
 
         logBtn.setBackground(new java.awt.Color(24, 99, 53));
         logBtn.setForeground(new java.awt.Color(255, 255, 255));
         logBtn.setText("Nutrition Log");
+        logBtn.setMaximumSize(new java.awt.Dimension(128, 24));
+        logBtn.setMinimumSize(new java.awt.Dimension(128, 24));
+        logBtn.setPreferredSize(new java.awt.Dimension(128, 24));
         logBtn.addActionListener(this::logBtnActionPerformed);
 
         backBtn.setText("Back");
         backBtn.setToolTipText("Go back to the main menu.");
+        backBtn.setMaximumSize(new java.awt.Dimension(128, 24));
+        backBtn.setMinimumSize(new java.awt.Dimension(128, 24));
+        backBtn.setPreferredSize(new java.awt.Dimension(128, 24));
         backBtn.addActionListener(this::backBtnActionPerformed);
 
         fluidsBtn.setBackground(new java.awt.Color(28, 71, 115));
         fluidsBtn.setForeground(new java.awt.Color(255, 255, 255));
         fluidsBtn.setText("Fluids Tracker");
+        fluidsBtn.setMaximumSize(new java.awt.Dimension(128, 24));
+        fluidsBtn.setMinimumSize(new java.awt.Dimension(128, 24));
+        fluidsBtn.setPreferredSize(new java.awt.Dimension(128, 24));
         fluidsBtn.addActionListener(this::fluidsBtnActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
